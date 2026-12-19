@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أطلس — جيم ونادي رياضي</title>
+<meta name="description" content="أطلس: جيم ونادي رياضي. صالة أوزان، كروس فيت، لياقة نسائية، وتدريب شخصي. مواعيد حصص وأسعار اشتراكات.">
+<meta name="theme-color" content="#0c0e0b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0e0b;
+    --bg-2:#12150f;
+    --card:#171b14;
+    --line:#2a3024;
+    --lime:#c9f227;
+    --lime-2:#a8cc1c;
+    --txt:#f2f4ec;
+    --muted:#9aa392;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--txt);
+    font-family:'Tajawal',system-ui,sans-serif;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{margin:0;line-height:1.15;font-weight:900;letter-spacing:-.01em}
+  .wrap{width:min(1180px,92vw);margin-inline:auto}
+  .latin{font-family:'Anton',Impact,sans-serif;letter-spacing:.04em;font-weight:400}
+  .kicker{
+    display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:700;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:.9rem;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--lime)}
+  .section{padding:clamp(56px,8vw,110px) 0}
+  .h2{font-size:clamp(1.9rem,4.6vw,3.1rem);margin-bottom:.6rem}
+  .lead{color:var(--muted);max-width:56ch;margin:0 0 2.4rem;font-size:1rem}
+
+  header{position:sticky;top:0;z-index:60;background:rgba(12,14,11,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:.8rem 0;gap:1rem}
+  .logo{display:flex;align-items:center;gap:.6rem}
+  .logo-mark{width:40px;height:40px;background:var(--lime);display:grid;place-items:center;border-radius:8px;color:#0c0e0b;font-family:'Anton',sans-serif;font-size:1.3rem}
+  .logo b{display:block;font-size:1.15rem;font-weight:900;line-height:1}
+  .logo span{font-size:.62rem;letter-spacing:.24em;color:var(--muted)}
+  .nav-links{display:none;gap:1.8rem;font-weight:700;font-size:.92rem}
+  .nav-links a{color:#cfd6c6;transition:.2s}
+  .nav-links a:hover{color:var(--lime)}
+  .nav-btn{display:none;background:var(--lime);color:#0c0e0b;padding:.6rem 1.3rem;border-radius:6px;font-weight:900;font-size:.88rem}
+  .burger{background:none;border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem;display:grid;gap:4px;cursor:pointer}
+  .burger i{width:20px;height:2px;background:var(--txt);display:block}
+  .m-menu{display:none;border-top:1px solid var(--line);padding:.5rem 0 1rem}
+  .m-menu.open{display:block}
+  .m-menu a{display:block;padding:.8rem .2rem;font-weight:700;border-bottom:1px solid var(--line)}
+  @media(min-width:900px){.nav-links,.nav-btn{display:flex}.burger,.m-menu{display:none!important}}
+
+  /* hero */
+  .hero{position:relative;padding-top:clamp(28px,5vw,56px);overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(600px 400px at 85% 0%,rgba(201,242,39,.10),transparent 70%),
+      repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 90px);
+    pointer-events:none;
+  }
+  .hero-grid{position:relative;display:grid;gap:2rem;align-items:center}
+  .hero h1{font-size:clamp(2.5rem,8vw,4.7rem);font-weight:900;line-height:.98;margin-bottom:1.1rem}
+  .hero h1 em{font-style:normal;color:var(--lime);display:block}
+  .hero p{color:#c3cbb9;font-size:clamp(.98rem,2vw,1.12rem);max-width:46ch;margin:0 0 1.8rem}
+  .btns{display:flex;flex-wrap:wrap;gap:.8rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.8rem;font-weight:900;border-radius:6px;font-size:.95rem;transition:.2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+  .btn-lime{background:var(--lime);color:#0c0e0b}
+  .btn-lime:hover{background:#d9ff4d;transform:translateY(-2px)}
+  .btn-line{border-color:#3a4232;color:var(--txt)}
+  .btn-line:hover{border-color:var(--lime);color:var(--lime)}
+  .hero-media{position:relative}
+  .hero-media img{
+    width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;
+    clip-path:polygon(0 0,100% 0,100% 88%,0 100%);
+  }
+  .hero-media .badge{
+    position:absolute;bottom:14px;left:14px;background:var(--lime);color:#0c0e0b;
+    padding:.7rem 1rem;font-weight:900;font-size:.82rem;border-radius:6px;line-height:1.25;
+  }
+  .hero-media .badge b{display:block;font-size:1.5rem;font-family:'Anton',sans-serif}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:3rem}}
+
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:clamp(36px,6vw,64px)}
+  .stats-in{display:grid;grid-template-columns:repeat(2,1fr)}
+  .stat{padding:1.4rem 1rem;border-left:1px solid var(--line)}
+  .stat:last-child{border-left:0}
+  .stat b{display:block;font-family:'Anton',sans-serif;font-size:clamp(1.7rem,4vw,2.4rem);color:var(--lime);line-height:1}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  @media(min-width:760px){.stats-in{grid-template-columns:repeat(4,1fr)}}
+
+  /* programs */
+  .prog{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .p-card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.5rem 1.4rem;
+    position:relative;overflow:hidden;transition:.25s;
+  }
+  .p-card:hover{border-color:var(--lime);transform:translateY(-3px)}
+  .p-card .num{font-family:'Anton',sans-serif;color:#2c3426;font-size:3rem;line-height:1;position:absolute;top:.6rem;left:1rem}
+  .p-card h3{font-size:1.25rem;margin:.6rem 0 .5rem}
+  .p-card p{margin:0;color:var(--muted);font-size:.9rem}
+  .p-ico{width:38px;height:38px;border:1px solid var(--lime);border-radius:8px;display:grid;place-items:center;color:var(--lime)}
+
+  /* schedule */
+  .schedule{background:var(--bg-2);border-block:1px solid var(--line)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+  table{width:100%;border-collapse:collapse;min-width:640px;font-size:.9rem}
+  th,td{padding:.9rem .8rem;text-align:right;border-bottom:1px solid var(--line)}
+  thead th{background:#1b2017;color:var(--lime);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800}
+  tbody th{font-weight:800;color:#fff;background:#151913;white-space:nowrap}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td span{display:block;font-size:.78rem;color:var(--muted)}
+  td b{font-weight:700}
+  .legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem;font-size:.82rem;color:var(--muted)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-left:.4rem}
+
+  /* pricing */
+  .plans{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.8rem 1.5rem;display:flex;flex-direction:column}
+  .plan.hot{border-color:var(--lime);background:linear-gradient(180deg,rgba(201,242,39,.07),transparent 60%)}
+  .plan .tag{font-size:.72rem;font-weight:800;letter-spacing:.14em;color:var(--lime);text-transform:uppercase;margin-bottom:.6rem}
+  .plan h3{font-size:1.3rem;margin-bottom:.4rem}
+  .plan .price{font-family:'Anton',sans-serif;font-size:2.4rem;color:#fff;line-height:1;margin:.4rem 0 .1rem}
+  .plan .price small{font-family:'Tajawal';font-size:.85rem;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;padding:0;margin:1.2rem 0 1.6rem;display:grid;gap:.55rem;font-size:.9rem;color:#cfd6c6}
+  .plan li::before{content:"✓";color:var(--lime);font-weight:900;margin-left:.5rem}
+  .plan .btn{margin-top:auto;justify-content:center}
+
+  /* facilities */
+  .fac{display:grid;gap:.9rem;grid-template-columns:repeat(2,1fr)}
+  .fac figure{margin:0;position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+  .fac img{aspect-ratio:1;object-fit:cover;width:100%;filter:saturate(.9)}
+  .fac figcaption{position:absolute;inset:auto 0 0 0;padding:.8rem;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:.85rem}
+  .fac-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.7rem;margin-top:1.2rem}
+  .fac-item{border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;font-size:.88rem;color:#cfd6c6}
+  @media(min-width:860px){.fac{grid-template-columns:repeat(3,1fr)}}
+
+  /* join */
+  .join{background:var(--lime);color:#0c0e0b}
+  .join .kicker{color:#0c0e0b}
+  .join .kicker::before{background:#0c0e0b}
+  .join-grid{display:grid;gap:2rem;align-items:start}
+  .join h2{color:#0c0e0b}
+  .join p{color:#26310f;max-width:42ch}
+  .join-form{background:#0c0e0b;border-radius:12px;padding:clamp(1.3rem,3vw,2rem);color:var(--txt)}
+  .field{margin-bottom:.9rem}
+  .field label{display:block;font-size:.8rem;font-weight:700;color:#b9c2b0;margin-bottom:.35rem}
+  .field input,.field select{
+    width:100%;padding:.8rem .9rem;background:#12150f;border:1px solid #2c3327;border-radius:8px;
+    color:var(--txt);font-family:inherit;font-size:.95rem;
+  }
+  .field input:focus,.field select:focus{outline:2px solid var(--lime);border-color:var(--lime)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+  .join-form .btn{width:100%;justify-content:center;margin-top:.4rem}
+  .thanks{display:none;margin-top:.9rem;background:#1d2417;border:1px solid #3b4a24;color:#d8f0a8;padding:.9rem;border-radius:8px;font-size:.88rem}
+  .thanks.show{display:block}
+  @media(min-width:900px){.join-grid{grid-template-columns:1fr 1fr;gap:3rem}}
+
+  footer{border-top:1px solid var(--line);padding:2.6rem 0 2rem;color:var(--muted);font-size:.86rem}
+  .f-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
+  .f-top b{color:#fff;font-size:1.2rem}
+  .f-links{display:flex;gap:1.2rem;flex-wrap:wrap;font-weight:700;color:#cfd6c6}
+  .f-bot{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;padding-top:1.3rem;font-size:.78rem}
+  .demo{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #3a4232;color:var(--lime);padding:.3rem .8rem;border-radius:100px;font-weight:700}
+  [data-reveal]{opacity:1;transform:none}
+  .js [data-reveal]{transform:translateY(16px);transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+  .js [data-reveal].in{transform:none}
+  @media(prefers-reduced-motion:reduce){.js [data-reveal]{transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#top">
+        <span class="logo-mark latin">A</span>
+        <span><b>أطلس</b><span>GYM &amp; FITNESS</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#programs">البرامج</a>
+        <a href="#schedule">مواعيد الحصص</a>
+        <a href="#pricing">الاشتراكات</a>
+        <a href="#facilities">المرافق</a>
+        <a href="#join">احجز</a>
+      </div>
+      <a class="nav-btn" href="#join">جرّب حصة مجانًا</a>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
+    </nav>
+    <div class="m-menu" id="mMenu">
+      <a href="#programs">البرامج</a>
+      <a href="#schedule">مواعيد الحصص</a>
+      <a href="#pricing">الاشتراكات</a>
+      <a href="#facilities">المرافق</a>
+      <a href="#join">احجز حصة</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">مفتوح 18 ساعة في اليوم</span>
+      <h1>اتدرّب صح،<em>وابقى أقوى كل شهر</em></h1>
+      <p>صالة أوزان كاملة، حصص كروس فيت بمجموعات صغيرة، وصالة لياقة نسائية منفصلة. مع متابعة قياسات وبرنامج غذائي مع كل اشتراك.</p>
+      <div class="btns">
+        <a class="btn btn-lime" href="#join">جرّب حصة مجانًا</a>
+        <a class="btn btn-line" href="#pricing">شوف الاشتراكات</a>
+      </div>
+    </div>
+    <div class="hero-media" data-reveal>
+      <img src="gym-hero.jpg" alt="صالة الأوزان في أطلس">
+      <div class="badge"><b>6</b>صالات ومناطق تدريب</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stats-in">
+        <div class="stat"><b dir="ltr">30+</b><span>حصة في الأسبوع</span></div>
+        <div class="stat"><b dir="ltr">18</b><span>ساعة عمل يوميًا</span></div>
+        <div class="stat"><b>12</b><span>أقصى عدد في الحصة</span></div>
+        <div class="stat"><b>3</b><span>كوتشز معتمدين</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="programs">
+  <div class="wrap">
+    <span class="kicker">البرامج</span>
+    <h2 class="h2">اختار اللي يناسب هدفك</h2>
+    <p class="lead">كل برنامج بيبدأ بقياس وتقييم، وبعدها برنامج مكتوب ليك، ومتابعة كل 4 أسابيع.</p>
+    <div class="prog">
+      <article class="p-card" data-reveal>
+        <span class="num latin">01</span>
+        <div class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 9v6M20 9v6M7 7v10M17 7v10M7 12h10"/></svg></div>
+        <h3>كمال أجسام</h3>
+        <p>تقسيم عضلي على 4 أيام، مع قياس دهون وكتلة عضلية كل شهر.</p>
+      </article>
+      <article class="p-card" data-reveal>
+        <span class="num latin">02</span>
+        <div class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+        <h3>كروس فيت</h3>
+        <p>حصص 45 دقيقة، مجموعات لحد 12 فرد، تمارين قوة وتحمل.</p>
+      </article>
+      <article class="p-card" data-reveal>
+        <span class="num latin">03</span>
+        <div class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="2.2"/><path d="M12 8v6M12 14l-4 6M12 14l4 6M6 11l6-1 6 1"/></svg></div>
+        <h3>لياقة نسائية</h3>
+        <p>صالة منفصلة، حصص نسائية من 10 الصبح لـ 8 بالليل.</p>
+      </article>
+      <article class="p-card" data-reveal>
+        <span class="num latin">04</span>
+        <div class="p-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+        <h3>تدريب شخصي</h3>
+        <p>كوتش مخصص، حصتين أو 3 في الأسبوع، ومتابعة أكل أسبوعية.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section schedule" id="schedule">
+  <div class="wrap">
+    <span class="kicker">مواعيد الحصص</span>
+    <h2 class="h2">جدول الأسبوع</h2>
+    <p class="lead">الحصص محتاجة حجز قبلها بـ 12 ساعة من الاستقبال أو من الفورم تحت. صالة الأوزان مفتوحة طول اليوم من غير حجز.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>اليوم</th><th>7:00 ص</th><th>12:00 م</th><th>5:00 م</th><th>8:00 م</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>السبت</th><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>كروس فيت</b><span>كوتش أحمد</span></td></tr>
+          <tr><th>الأحد</th><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td></tr>
+          <tr><th>الاثنين</th><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كمال أجسام</b><span>كوتش أحمد</span></td></tr>
+          <tr><th>الثلاثاء</th><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>كروس فيت</b><span>كوتش أحمد</span></td></tr>
+          <tr><th>الأربعاء</th><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كمال أجسام</b><span>كوتش أحمد</span></td></tr>
+          <tr><th>الخميس</th><td><b>كمال أجسام</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td><b>لياقة نسائية</b><span>كوتش مريم</span></td></tr>
+          <tr><th>الجمعة</th><td><b>كروس فيت</b><span>كوتش أحمد</span></td><td colspan="3"><b>الجيم مفتوح للأوزان الحرة بس</b><span>من 1 الظهر لـ 11 بالليل</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span><i style="background:#c9f227"></i>كروس فيت</span>
+      <span><i style="background:#8fb3ff"></i>كمال أجسام</span>
+      <span><i style="background:#f0a5c8"></i>لياقة نسائية</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <span class="kicker">الاشتراكات</span>
+    <h2 class="h2">أسعار واضحة، من غير مفاجآت</h2>
+    <p class="lead">كل الاشتراكات فيها: صالة أوزان + كارديو + حصص جماعية + لوكر ودش. الاشتراك بيبدأ من يوم الاستخدام الأول مش من يوم الدفع.</p>
+    <div class="plans">
+      <article class="plan" data-reveal>
+        <span class="tag">شهري</span>
+        <h3>شهر واحد</h3>
+        <div class="price">650 <small>ج / شهر</small></div>
+        <ul>
+          <li>دخول غير محدود للصالة</li>
+          <li>حصص جماعية غير محدودة</li>
+          <li>قياس وتقييم في البداية</li>
+        </ul>
+        <a class="btn btn-line" href="#join">اشترك</a>
+      </article>
+      <article class="plan hot" data-reveal>
+        <span class="tag">الأكثر اختيارًا</span>
+        <h3>3 شهور</h3>
+        <div class="price">1,700 <small>ج / 3 شهور</small></div>
+        <ul>
+          <li>كل مزايا الشهري</li>
+          <li>برنامج تدريب مكتوب</li>
+          <li>متابعة قياسات كل 4 أسابيع</li>
+          <li>حصة تدريب شخصي واحدة</li>
+        </ul>
+        <a class="btn btn-lime" href="#join">اشترك</a>
+      </article>
+      <article class="plan" data-reveal>
+        <span class="tag">سنوي</span>
+        <h3>12 شهر</h3>
+        <div class="price">5,400 <small>ج / سنة</small></div>
+        <ul>
+          <li>كل مزايا الـ 3 شهور</li>
+          <li>برنامج غذائي مع كوتش</li>
+          <li>تجميد الاشتراك 30 يوم</li>
+          <li>خصم على الجلسات الشخصية</li>
+        </ul>
+        <a class="btn btn-line" href="#join">اشترك</a>
+      </article>
+    </div>
+    <p style="color:var(--muted);font-size:.84rem;margin-top:1.2rem">زيارة واحدة: 100 ج. الحصة الشخصية: 250 ج. خصم 10% للطلبة بكارت الكلية.</p>
+  </div>
+</section>
+
+<section class="section schedule" id="facilities">
+  <div class="wrap">
+    <span class="kicker">المرافق</span>
+    <h2 class="h2">الجيم من جوه</h2>
+    <p class="lead">أجهزة كارديو وأوزان حرة، صالة حصص بأرضية مطاطية، وساونا.</p>
+    <div class="fac">
+      <figure><img src="g-fac1.jpg" alt="صالة الأوزان" loading="lazy"><figcaption>صالة الأوزان الحرة</figcaption></figure>
+      <figure><img src="g-fac2.jpg" alt="منطقة الكارديو" loading="lazy"><figcaption>منطقة الكارديو</figcaption></figure>
+      <figure><img src="g-fac3.jpg" alt="صالة الحصص" loading="lazy"><figcaption>صالة الحصص الجماعية</figcaption></figure>
+    </div>
+    <div class="fac-list">
+      <div class="fac-item">لوكر ودشات سخنة</div>
+      <div class="fac-item">ساونا (اشتراك منفصل)</div>
+      <div class="fac-item">كافيه بروتين</div>
+      <div class="fac-item">واي فاي مجاني</div>
+      <div class="fac-item">باركنج للعربيات</div>
+      <div class="fac-item">استقبال 18 ساعة</div>
+    </div>
+  </div>
+</section>
+
+<section class="section join" id="join">
+  <div class="wrap join-grid">
+    <div>
+      <span class="kicker">ابدأ النهاردة</span>
+      <h2 class="h2" style="color:#0c0e0b">احجز حصة تجريبية مجانية</h2>
+      <p>أول حصة مجانية، من غير اشتراك ومن غير التزام. اكتب بياناتك وهنكلمك تأكد الموعد.</p>
+      <p style="font-weight:700">المواعيد المتاحة للتجربة: 7 ص · 12 م · 5 م · 8 م</p>
+    </div>
+    <form class="join-form" id="joinForm" novalidate>
+      <div class="field"><label for="jname">الاسم</label><input id="jname" required placeholder="اسمك"></div>
+      <div class="field"><label for="jphone">رقم الموبايل</label><input id="jphone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="row2">
+        <div class="field"><label for="jprog">البرنامج</label>
+          <select id="jprog"><option>كروس فيت</option><option>كمال أجسام</option><option>لياقة نسائية</option><option>تدريب شخصي</option></select>
+        </div>
+        <div class="field"><label for="jtime">الميعاد</label>
+          <select id="jtime"><option>7:00 ص</option><option>12:00 م</option><option>5:00 م</option><option>8:00 م</option></select>
+        </div>
+      </div>
+      <button class="btn btn-lime" type="submit">احجز الحصة</button>
+      <div class="thanks" id="jthanks"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <b>أطلس</b>
+        <p style="margin:.3rem 0 0;max-width:36ch">جيم ونادي رياضي. أوزان، كروس فيت، لياقة نسائية، وتدريب شخصي.</p>
+      </div>
+      <div class="f-links">
+        <a href="#programs">البرامج</a>
+        <a href="#schedule">المواعيد</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#join">احجز</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 أطلس. كل الحقوق محفوظة.</span>
+      <a class="demo" href="https://www.facebook.com/webline.eg" target="_blank" rel="noopener">نموذج تصميم من WebLine</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  const burger = document.getElementById('burger');
+  const mm = document.getElementById('mMenu');
+  burger.addEventListener('click', () => {
+    const open = mm.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); }));
+
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+  document.getElementById('joinForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const n = document.getElementById('jname').value.trim();
+    const p = document.getElementById('jphone').value.trim();
+    const box = document.getElementById('jthanks');
+    if (!n || p.length < 8) {
+      box.textContent = 'اكتب الاسم ورقم موبايل صحيح.';
+      box.style.color = '#ffb4a2'; box.style.borderColor = '#6b2f22';
+      box.classList.add('show'); return;
+    }
+    box.style.cssText = '';
+    box.textContent = 'تم يا ' + n + '. ده نموذج تجريبي من WebLine، فالحجز مش بيوصل لجيم فعلي. عايز موقع زي ده؟ كلّمنا على فيسبوك WebLine.';
+    box.classList.add('show');
+  });
+</script>
+</body>
+</html>
